@@ -1,0 +1,36 @@
+{
+  "note": "示意示例，非正式案例结果。展示方法与实验章节写作 skill 的输入输出形态。",
+  "case_id": "example-not-a-real-case",
+  "sections": {
+    "steps": [
+      {"id": "s1", "input": "原始图像", "operation": "归一化预处理", "output": "张量", "condition": "形状核对通过"},
+      {"id": "s2", "input": "归一化张量", "operation": "训练 200 epoch", "output": "模型权重", "condition": "验证 loss 连续 20 epoch 未降则早停"}
+    ],
+    "setup": {
+      "train": "80%", "validation": "10%", "test": "10%",
+      "hardware": "NVIDIA A100 40G", "software": "PyTorch 2.0", "env": "CUDA 11.8",
+      "seed": "42", "repeats": "5"
+    },
+    "params": [
+      {"name": "learning_rate", "value": "1e-3", "unit": "", "target": "optimizer", "source": "config", "quote": "config.yaml: lr=1e-3"},
+      {"name": "batch_size", "value": "128", "unit": "", "target": "dataloader", "source": "config", "quote": "config.yaml: batch_size=128"}
+    ],
+    "datasets": [
+      {"name": "CIFAR-10", "version": "v1", "scale": "60000", "preprocessing": "归一化+水平翻转", "split": "80/10/10", "random_seed": "42", "usage": "图像分类"}
+    ],
+    "baselines": [
+      {"name": "ResNet-18", "version": "torchvision 0.14", "budget_match": true, "metric": "accuracy", "statistical_method": "5 次重复取均值±标准差"}
+    ],
+    "reproducibility": {
+      "code_version": "v1.0.0", "env": "requirements.txt",
+      "commands": ["python train.py --config config.yaml"], "data_access": "https://www.cs.toronto.edu/~kriz/cifar.html"
+    }
+  },
+  "gaps": [
+    {"item": "数据集许可未在材料中说明", "type": "author_confirm", "status": "pending", "note": "材料无 license 字段"}
+  ],
+  "limitations": [
+    {"scenario": "图规模 >10^6 且单卡 40G 时内存超限", "scope": "大图场景", "source": "训练日志 OOM 记录"}
+  ],
+  "evidence": {"params_source_map": {"learning_rate": "config.yaml", "batch_size": "config.yaml"}}
+}

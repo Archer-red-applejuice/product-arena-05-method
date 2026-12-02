@@ -1,0 +1,15 @@
+{
+  "case_id": "demo-transformer-cls",
+  "output_contract": {
+    "methods": {"type": "string", "required": true},
+    "experiment_setup": {"type": "string", "required": true},
+    "parameter_table": {"type": "array", "required": true},
+    "dataset_description": {"type": "string", "required": true},
+    "baseline_comparison": {"type": "string", "required": true},
+    "reproducibility": {"type": "string", "required": true},
+    "limitations": {"type": "array", "required": true}
+  },
+  "requests_budget": 64,
+  "time_budget": 900,
+  "context_limit": 16384
+}

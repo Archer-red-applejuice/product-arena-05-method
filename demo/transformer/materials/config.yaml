@@ -1,0 +1,9 @@
+# transformer training configuration (real config)
+model: resnet50
+lr: 3e-3
+weight_decay: 0.05
+batch_size: 512
+epochs: 30
+warmup_epochs: 5
+seed: 42
+optimizer: adamw

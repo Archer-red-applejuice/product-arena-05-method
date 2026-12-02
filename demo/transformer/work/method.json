@@ -1,0 +1,66 @@
+{
+  "case_id": "demo-transformer-cls",
+  "methods": "使用 AdamW 优化器训练 ResNet-50 分类模型（config.yaml:2,9）：学习率 3e-3、权重衰减 0.05、批大小 512、训练 30 epoch、warmup 5 epoch、随机种子 42（config.yaml:3~8）。",
+  "experiment_setup": "在单卡 GPU (cuda:0) 上训练（train_log.txt:2），随机种子 42（config.yaml:8）。训练过程 loss 由 2.31 降至 1.98、top-1 由 81.4 升至 83.2（train_log.txt:4-5）。软件环境与重复次数未报告。",
+  "parameter_table": [
+    {"name": "learning_rate", "value": "3e-3", "unit": "", "target": "optimizer", "source": "config", "quote": "config.yaml:3 lr: 3e-3"},
+    {"name": "weight_decay", "value": "0.05", "unit": "", "target": "optimizer", "source": "config", "quote": "config.yaml:4 weight_decay: 0.05"},
+    {"name": "batch_size", "value": "512", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:5 batch_size: 512"},
+    {"name": "epochs", "value": "30", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:6 epochs: 30"},
+    {"name": "warmup_epochs", "value": "5", "unit": "", "target": "scheduler", "source": "config", "quote": "config.yaml:7 warmup_epochs: 5"},
+    {"name": "seed", "value": "42", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:8 seed: 42"},
+    {"name": "optimizer", "value": "adamw", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:9 optimizer: adamw"}
+  ],
+  "dataset_description": "使用 ImageNet-1k (ILSVRC-2012) 数据集 v1.0，训练集 1281167 张、验证集 50000 张（data.md:3），随机种子 42（data.md:4）。",
+  "baseline_comparison": "未报告（材料未提供对照实验）。",
+  "reproducibility": "训练命令：python train.py --config config.yaml --batch-size 512（train_log.txt:1）。代码版本与软件环境未报告。",
+  "limitations": [
+    {"scenario": "仅在 cuda:0 单卡上训练（train_log.txt:2），未报告多卡或其他硬件", "scope": "single-GPU only", "source": "log"}
+  ],
+  "sections": {
+    "steps": [
+      {"id": "s1", "input": "ImageNet-1k 数据集（data.md:3）", "operation": "加载训练/验证集", "output": "训练样本", "condition": "训练集 1281167 / 验证集 50000"},
+      {"id": "s2", "input": "训练样本", "operation": "ResNet-50 前向 + AdamW 反向（config.yaml:2,9）", "output": "模型权重", "condition": "epoch 达到 30（config.yaml:6）"},
+      {"id": "s3", "input": "模型权重", "operation": "训练观测（train_log.txt:4-5）", "output": "loss / top-1", "condition": "loss 2.31→1.98、top-1 81.4→83.2"}
+    ],
+    "setup": {
+      "train": "30 epoch（config.yaml:6），loss 2.31→1.98、top-1 81.4→83.2（train_log.txt:4-5）",
+      "validation": "验证集 50000 张（data.md:3）",
+      "test": "未报告",
+      "hardware": "GPU (cuda:0)（train_log.txt:2）",
+      "software": "未报告",
+      "env": "未报告",
+      "seed": "42（config.yaml:8）",
+      "repeats": "未报告"
+    },
+    "params": [
+      {"name": "learning_rate", "value": "3e-3", "unit": "", "target": "optimizer", "source": "config", "quote": "config.yaml:3 lr: 3e-3"},
+      {"name": "weight_decay", "value": "0.05", "unit": "", "target": "optimizer", "source": "config", "quote": "config.yaml:4 weight_decay: 0.05"},
+      {"name": "batch_size", "value": "512", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:5 batch_size: 512"},
+      {"name": "epochs", "value": "30", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:6 epochs: 30"},
+      {"name": "warmup_epochs", "value": "5", "unit": "", "target": "scheduler", "source": "config", "quote": "config.yaml:7 warmup_epochs: 5"},
+      {"name": "seed", "value": "42", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:8 seed: 42"},
+      {"name": "optimizer", "value": "adamw", "unit": "", "target": "training", "source": "config", "quote": "config.yaml:9 optimizer: adamw"}
+    ],
+    "datasets": [
+      {"name": "ImageNet-1k (ILSVRC-2012)", "version": "v1.0", "scale": "1281167 train / 50000 val", "preprocessing": "未报告", "split": "", "random_seed": "42", "usage": "train+val"}
+    ],
+    "baselines": [],
+    "reproducibility": {
+      "code_version": "未报告",
+      "env": "未报告",
+      "data_access": "ILSVRC-2012 数据集（data.md:3）",
+      "commands": ["python train.py --config config.yaml --batch-size 512"]
+    }
+  },
+  "gaps": [
+    {"item": "train/val/test split ratio", "type": "material_missing", "status": "pending", "note": "在扫描的 3 个文件 config.yaml/train_log.txt/data.md 中未找到划分比例，需作者确认", "file": "data.md", "line": 1, "quote": "data.md:1 train/val/test split ratio（未找到，最近宿主 data.md）"},
+    {"item": "baseline comparison", "type": "material_missing", "status": "pending", "note": "材料未提供对照实验（baseline）信息，无法比较不同模型/配置", "file": "data.md", "line": 1, "quote": "data.md:1 baseline comparison（未找到）"},
+    {"item": "software environment (framework/version)", "type": "material_missing", "status": "pending", "note": "材料未提供软件框架及版本号，需作者确认", "file": "config.yaml", "line": 1, "quote": "config.yaml:1 software environment（未找到）"}
+  ],
+  "evidence": {
+    "params_source_map": {"learning_rate": "config.yaml:3", "weight_decay": "config.yaml:4", "batch_size": "config.yaml:5", "epochs": "config.yaml:6", "warmup_epochs": "config.yaml:7", "seed": "config.yaml:8", "optimizer": "config.yaml:9"},
+    "command_source": "train_log.txt:1",
+    "gap_source": "data.md:1（材料扫描 config.yaml/train_log.txt/data.md 未找到划分比例）"
+  }
+}

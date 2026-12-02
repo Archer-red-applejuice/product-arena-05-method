@@ -1,0 +1,245 @@
+{
+  "files": [
+    "config.yaml",
+    "data.md",
+    "train_log.txt"
+  ],
+  "params": [
+    {
+      "name": "model",
+      "value": "resnet50",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 2,
+      "quote": "config.yaml:2 model: resnet50"
+    },
+    {
+      "name": "lr",
+      "value": "3e-3",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 3,
+      "quote": "config.yaml:3 lr: 3e-3"
+    },
+    {
+      "name": "weight_decay",
+      "value": "0.05",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 4,
+      "quote": "config.yaml:4 weight_decay: 0.05"
+    },
+    {
+      "name": "batch_size",
+      "value": "512",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 5,
+      "quote": "config.yaml:5 batch_size: 512"
+    },
+    {
+      "name": "epochs",
+      "value": "30",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 6,
+      "quote": "config.yaml:6 epochs: 30"
+    },
+    {
+      "name": "warmup_epochs",
+      "value": "5",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 7,
+      "quote": "config.yaml:7 warmup_epochs: 5"
+    },
+    {
+      "name": "seed",
+      "value": "42",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 8,
+      "quote": "config.yaml:8 seed: 42"
+    },
+    {
+      "name": "optimizer",
+      "value": "adamw",
+      "unit": "",
+      "target": "",
+      "source": "config",
+      "file": "config.yaml",
+      "line": 9,
+      "quote": "config.yaml:9 optimizer: adamw"
+    },
+    {
+      "name": "seed",
+      "value": "42",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 2,
+      "quote": "train_log.txt:2 [2024-01-15 10:00:01] seed=42 device=cuda:0"
+    },
+    {
+      "name": "cuda",
+      "value": "0",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 2,
+      "quote": "train_log.txt:2 [2024-01-15 10:00:01] seed=42 device=cuda:0"
+    },
+    {
+      "name": "lr",
+      "value": "3e-3",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 3,
+      "quote": "train_log.txt:3 [2024-01-15 10:00:02] lr=3e-3 weight_decay=0.05"
+    },
+    {
+      "name": "weight_decay",
+      "value": "0.05",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 3,
+      "quote": "train_log.txt:3 [2024-01-15 10:00:02] lr=3e-3 weight_decay=0.05"
+    },
+    {
+      "name": "loss",
+      "value": "2.31",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 4,
+      "quote": "train_log.txt:4 [2024-01-15 10:01:00] epoch 1/30 loss=2.31 top1=81.4"
+    },
+    {
+      "name": "top1",
+      "value": "81.4",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 4,
+      "quote": "train_log.txt:4 [2024-01-15 10:01:00] epoch 1/30 loss=2.31 top1=81.4"
+    },
+    {
+      "name": "loss",
+      "value": "1.98",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 5,
+      "quote": "train_log.txt:5 [2024-01-15 10:02:00] epoch 2/30 loss=1.98 top1=83.2"
+    },
+    {
+      "name": "top1",
+      "value": "83.2",
+      "unit": "",
+      "target": "",
+      "source": "log",
+      "file": "train_log.txt",
+      "line": 5,
+      "quote": "train_log.txt:5 [2024-01-15 10:02:00] epoch 2/30 loss=1.98 top1=83.2"
+    }
+  ],
+  "commands": [
+    {
+      "command": "[2024-01-15 10:00:00] $ python train.py --config config.yaml --batch-size 512",
+      "file": "train_log.txt",
+      "line": 1
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ImageNet-1k",
+      "version": "1.0",
+      "scale": "",
+      "preprocessing": "",
+      "split": "",
+      "random_seed": "",
+      "usage": "",
+      "source": "data_description",
+      "file": "data.md",
+      "line": 1,
+      "quote": "data.md:1 # ImageNet-1k 数据集"
+    },
+    {
+      "name": "ILSVRC-2012",
+      "version": "1.0",
+      "scale": "",
+      "preprocessing": "",
+      "split": "",
+      "random_seed": "",
+      "usage": "",
+      "source": "data_description",
+      "file": "data.md",
+      "line": 3,
+      "quote": "data.md:3 使用 ILSVRC-2012 数据集，训练集 1281167 张，验证集 50000 张，版本 v1.0。"
+    }
+  ],
+  "gap_candidates": [
+    {
+      "item": "train/val/test split ratio",
+      "type": "material_missing",
+      "note": "在扫描的 3 个文件 ['config.yaml', 'data.md', 'train_log.txt'] 中未找到 train/val/test split ratio",
+      "file": "data.md",
+      "line": 1,
+      "quote": "data.md:1 train/val/test split ratio（未找到，最近宿主 data.md）"
+    }
+  ],
+  "case_id": "demo-transformer-cls",
+  "output_contract": {
+    "methods": {
+      "type": "string",
+      "required": true
+    },
+    "experiment_setup": {
+      "type": "string",
+      "required": true
+    },
+    "parameter_table": {
+      "type": "array",
+      "required": true
+    },
+    "dataset_description": {
+      "type": "string",
+      "required": true
+    },
+    "baseline_comparison": {
+      "type": "string",
+      "required": true
+    },
+    "reproducibility": {
+      "type": "string",
+      "required": true
+    },
+    "limitations": {
+      "type": "array",
+      "required": true
+    }
+  }
+}

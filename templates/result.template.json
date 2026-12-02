@@ -1,0 +1,106 @@
+{
+  "case_id": "<从 /input/case.json 复制>",
+  "status": "complete",
+  "summary": "<3–6 句：问题、方法、实验设置、主结果、边界>",
+  "sections": {
+    "steps": [
+      {
+        "id": "s1",
+        "input": "<本步输入材料/产物>",
+        "operation": "<本步操作>",
+        "output": "<本步输出>",
+        "condition": "<判断/分支条件，如 loss 未收敛则调大 lr>"
+      }
+    ],
+    "setup": {
+      "train": "<训练流程与条件>",
+      "validation": "<验证流程与条件>",
+      "test": "<测试流程与条件>",
+      "hardware": "<GPU/CPU 型号、显存>",
+      "software": "<框架与版本，如 PyTorch 2.1>",
+      "env": "<运行环境、依赖>",
+      "seed": "<随机种子值或 未报告>",
+      "repeats": "<重复次数或 未报告>"
+    },
+    "params": [
+      {
+        "name": "learning_rate",
+        "value": "1e-3",
+        "unit": "",
+        "target": "optimizer",
+        "source": "config",
+        "quote": "config.yaml: lr=1e-3"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "<数据集名>",
+        "version": "<版本或 未报告>",
+        "scale": "<样本数/规模>",
+        "preprocessing": "<预处理>",
+        "split": "<train/val/test 比例>",
+        "random_seed": "<划分随机种子>",
+        "usage": "<各子集用途>"
+      }
+    ],
+    "baselines": [
+      {
+        "name": "<基线对象>",
+        "version": "<版本或 未报告>",
+        "budget_match": true,
+        "metric": "<评价指标>",
+        "statistical_method": "<统计方式，如均值±std、多次运行>"
+      }
+    ],
+    "reproducibility": {
+      "code_version": "<代码版本/commit>",
+      "env": "<环境/依赖文件>",
+      "seed": "<随机种子>",
+      "commands": ["<训练命令>", "<评测命令>"],
+      "data_access": "<数据获取方式/链接>"
+    }
+  },
+  "gaps": [
+    {
+      "item": "<缺口条目>",
+      "type": "material_missing|conflict|author_confirm",
+      "status": "pending|resolved",
+      "note": "<说明与去向>"
+    }
+  ],
+  "limitations": [
+    {
+      "scenario": "<具体失效场景，如 当图规模>10^6 且无 GPU 时>",
+      "scope": "<适用范围>",
+      "source": "<依据来源>"
+    }
+  ],
+  "uncertainty": [
+    {
+      "field": "<不确定的字段>",
+      "reason": "<原因>",
+      "resolution": "<如何解决>"
+    }
+  ],
+  "verification": {
+    "sections_total": 6,
+    "sections_complete": 6,
+    "params_total": 0,
+    "params_sourced": 0,
+    "params_unsourced": 0,
+    "datasets_total": 0,
+    "datasets_versioned": 0,
+    "contract_total": 0,
+    "contract_covered": 0,
+    "gap_total": 0,
+    "gap_resolved": 0
+  },
+  "contract_check": [
+    {
+      "field": "<output_contract 字段名>",
+      "covered": true,
+      "note": ""
+    }
+  ],
+  "change_log": []
+}

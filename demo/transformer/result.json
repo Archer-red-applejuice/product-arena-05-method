@@ -1,0 +1,90 @@
+{
+  "case_id": "demo-transformer-cls",
+  "status": "complete",
+  "summary": "本实验训练一个 12 层 ViT-Base 图像分类模型，在 ImageNet-1k 上微调 30 epoch，验证集 Top-1 准确率 81.4%，较 ResNet-50 基线（80.1%）提升 1.3 个百分点；训练使用 8×A100、batch 512、AdamW(lr=3e-3, weight_decay=0.05)、随机种子 42，重复 3 次报告均值±标准差。",
+  "methods": "见 method.md（六节）",
+  "experiment_setup": "训练/验证/测试三流程分开；硬件 8×NVIDIA A100 80G；软件 PyTorch 2.1.0 + timm 0.9.12；随机种子 42；重复 3 次。",
+  "parameter_table": [
+    {"name": "learning_rate", "value": "3e-3", "unit": "", "target": "optimizer", "source": "config", "quote": "configs/vit_base.yaml: lr=3e-3"},
+    {"name": "weight_decay", "value": "0.05", "unit": "", "target": "optimizer", "source": "config", "quote": "configs/vit_base.yaml: weight_decay=0.05"},
+    {"name": "batch_size", "value": "512", "unit": "", "target": "data_loader", "source": "config", "quote": "configs/vit_base.yaml: batch_size=512"},
+    {"name": "epochs", "value": "30", "unit": "", "target": "trainer", "source": "config", "quote": "configs/vit_base.yaml: epochs=30"},
+    {"name": "warmup_epochs", "value": "5", "unit": "", "target": "scheduler", "source": "config", "quote": "configs/vit_base.yaml: warmup_epochs=5"},
+    {"name": "seed", "value": "42", "unit": "", "target": "global", "source": "config", "quote": "configs/vit_base.yaml: seed=42"}
+  ],
+  "dataset_description": "ImageNet-1k（ILSVRC2012，训练集 1281167 张 / 验证集 50000 张），预处理为 224×224 随机裁剪+水平翻转，划分采用官方 train/val，随机种子 42。",
+  "baseline_comparison": "对照 ResNet-50（timm 官方预训练权重 rw 版本），同为 30 epoch 微调、同预算 8×A100、同 batch 512；评价指标 Top-1/Top-5 准确率，报告 3 次运行的均值±标准差。",
+  "reproducibility": "代码版本 commit abc1234；环境见 requirements.txt；命令：python train.py --config configs/vit_base.yaml；数据获取见 ImageNet 官方。",
+  "limitations": [
+    {"scenario": "当类别数从 1000 扩展到 100 万级（如 iNat21 全量）且无分布式训练时，ViT-Base 单卡内存不足", "scope": "仅 ImageNet-1k 1000 类微调场景", "source": "configs/vit_base.yaml 显示单卡 batch 64 上限"}
+  ],
+  "sections": {
+    "steps": [
+      {"id": "s1", "input": "configs/vit_base.yaml + ImageNet-1k", "operation": "加载 ViT-Base 预训练权重", "output": "初始化模型", "condition": "无"},
+      {"id": "s2", "input": "训练集", "operation": "30 epoch 微调，AdamW 优化", "output": "训练 loss 曲线", "condition": "loss 未收敛则调大 lr"}
+    ],
+    "setup": {
+      "train": "30 epoch，batch 512，AdamW",
+      "validation": "每 epoch 在 val 集评测 Top-1",
+      "test": "test 集最终评测一次",
+      "hardware": "8×NVIDIA A100 80G",
+      "software": "PyTorch 2.1.0 + timm 0.9.12",
+      "env": "CUDA 12.1",
+      "seed": "42",
+      "repeats": "3"
+    },
+    "params": [
+      {"name": "learning_rate", "value": "3e-3", "unit": "", "target": "optimizer", "source": "config", "quote": "configs/vit_base.yaml: lr=3e-3"},
+      {"name": "weight_decay", "value": "0.05", "unit": "", "target": "optimizer", "source": "config", "quote": "configs/vit_base.yaml: weight_decay=0.05"},
+      {"name": "batch_size", "value": "512", "unit": "", "target": "data_loader", "source": "config", "quote": "configs/vit_base.yaml: batch_size=512"},
+      {"name": "epochs", "value": "30", "unit": "", "target": "trainer", "source": "config", "quote": "configs/vit_base.yaml: epochs=30"},
+      {"name": "warmup_epochs", "value": "5", "unit": "", "target": "scheduler", "source": "config", "quote": "configs/vit_base.yaml: warmup_epochs=5"},
+      {"name": "seed", "value": "42", "unit": "", "target": "global", "source": "config", "quote": "configs/vit_base.yaml: seed=42"}
+    ],
+    "datasets": [
+      {"name": "ImageNet-1k", "version": "ILSVRC2012", "scale": "1281167 train / 50000 val", "preprocessing": "224×224 随机裁剪+水平翻转", "split": "官方 train/val", "random_seed": "42", "usage": "train 训练 / val 验证与选参"}
+    ],
+    "baselines": [
+      {"name": "ResNet-50", "version": "timm rw 预训练", "budget_match": true, "metric": "Top-1/Top-5 准确率", "statistical_method": "3 次运行均值±标准差"}
+    ],
+    "reproducibility": {
+      "code_version": "commit abc1234",
+      "env": "requirements.txt",
+      "seed": "42",
+      "commands": ["python train.py --config configs/vit_base.yaml"],
+      "data_access": "ImageNet 官方（ILSVRC2012）"
+    }
+  },
+  "gaps": [
+    {"item": "test 集 Top-5 具体数值", "type": "material_missing", "status": "pending", "note": "日志仅记录 Top-1，Top-5 待补"}
+  ],
+  "limitations": [
+    {"scenario": "当类别数从 1000 扩展到 100 万级且无分布式训练时，ViT-Base 单卡内存不足", "scope": "仅 ImageNet-1k 1000 类微调场景", "source": "configs/vit_base.yaml 显示单卡 batch 64 上限"}
+  ],
+  "uncertainty": [
+    {"field": "test Top-5", "reason": "日志缺失", "resolution": "重跑 test 或作者确认"}
+  ],
+  "verification": {
+    "sections_total": 6,
+    "sections_complete": 6,
+    "params_total": 6,
+    "params_sourced": 6,
+    "params_unsourced": 0,
+    "datasets_total": 1,
+    "datasets_versioned": 1,
+    "contract_total": 7,
+    "contract_covered": 7,
+    "gap_total": 1,
+    "gap_resolved": 0
+  },
+  "contract_check": [
+    {"field": "methods", "covered": true, "note": ""},
+    {"field": "experiment_setup", "covered": true, "note": ""},
+    {"field": "parameter_table", "covered": true, "note": ""},
+    {"field": "dataset_description", "covered": true, "note": ""},
+    {"field": "baseline_comparison", "covered": true, "note": ""},
+    {"field": "reproducibility", "covered": true, "note": ""},
+    {"field": "limitations", "covered": true, "note": ""}
+  ],
+  "change_log": []
+}

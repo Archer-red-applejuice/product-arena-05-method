@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "fail_count": 0,
+  "warn_count": 1,
+  "failures": [],
+  "warnings": ["gap_status_pending: gaps[0]（test Top-5 待补）"]
+}

@@ -1,0 +1,8 @@
+﻿name,value,unit,target,source,quote
+learning_rate,3e-3,,optimizer,config,config.yaml:3 lr: 3e-3
+weight_decay,0.05,,optimizer,config,config.yaml:4 weight_decay: 0.05
+batch_size,512,,training,config,config.yaml:5 batch_size: 512
+epochs,30,,training,config,config.yaml:6 epochs: 30
+warmup_epochs,5,,scheduler,config,config.yaml:7 warmup_epochs: 5
+seed,42,,training,config,config.yaml:8 seed: 42
+optimizer,adamw,,training,config,config.yaml:9 optimizer: adamw

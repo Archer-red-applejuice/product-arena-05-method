@@ -1,0 +1,5 @@
+[2024-01-15 10:00:00] $ python train.py --config config.yaml --batch-size 512
+[2024-01-15 10:00:01] seed=42 device=cuda:0
+[2024-01-15 10:00:02] lr=3e-3 weight_decay=0.05
+[2024-01-15 10:01:00] epoch 1/30 loss=2.31 top1=81.4
+[2024-01-15 10:02:00] epoch 2/30 loss=1.98 top1=83.2
